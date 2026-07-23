@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface2: #f7f8f7;
+  --border: #e7eae6;
+  --border2: #d8ded6;
+  --green: #16a34a;
+  --green-bg: #16a34a14;
+  --green-text: #15803d;
+  --gold: #ca9a2e;
+  --gold-bg: #ca9a2e16;
+  --gold-text: #9c7416;
+  --red: #dc2626;
+  --red-bg: #dc262614;
+  --text: #10241a;
+  --text2: #1f2d26;
+  --muted: #6b7a72;
+  --muted2: #8a988f;
+  --tag-bg: #f3f5f3;
+}
+
+@theme inline {
+  --color-bg: var(--surface2);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border2: var(--border2);
+  --color-text: var(--text);
+  --color-text2: var(--text2);
+  --color-muted: var(--muted);
+  --color-muted2: var(--muted2);
+  --color-green: var(--green);
+  --color-green-text: var(--green-text);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-red: var(--red);
+  --color-tag-bg: var(--tag-bg);
+  --font-sans: "Inter", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--surface2);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+
+.hero-dotgrid {
+  background-image: radial-gradient(circle, #10241a1a 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.hero-blob {
+  filter: blur(64px);
+  opacity: 0.35;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
